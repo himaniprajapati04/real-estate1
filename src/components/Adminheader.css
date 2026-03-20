@@ -1,0 +1,475 @@
+/* ===========================
+   ADMIN HEADER STYLING
+   Gold & Dark Theme
+   =========================== */
+
+:root {
+    --gold-primary: #d4af37;
+    --gold-light: #e8c547;
+    --gold-dark: #b8941f;
+    --dark-bg: #1a1f2e;
+    --dark-secondary: #242a38;
+    --dark-tertiary: #2f3545;
+    --text-primary: #ffffff;
+    --text-secondary: #a8b5c8;
+    --border-color: #3a4250;
+    --hover-dark: #333d4d;
+    --danger: #ff6b6b;
+    --success: #51cf66;
+}
+
+
+/* ===========================
+   ADMIN HEADER CONTAINER
+   =========================== */
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+    border-bottom: 2px solid var(--gold-primary);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 100;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* ===========================
+   LOGO SECTION
+   =========================== */
+
+.admin-header__logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.admin-header__logo:hover {
+    transform: translateY(-2px);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    color: var(--gold-primary);
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.logo-text p {
+    margin: 0;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--gold-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* ===========================
+   NAVIGATION LINKS
+   =========================== */
+
+.admin-header__nav {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.nav-link {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: var(--gold-primary);
+    transition: left 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--gold-primary);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.nav-link:hover::before {
+    left: 0;
+}
+
+
+/* ===========================
+   RIGHT SECTION
+   =========================== */
+
+.admin-header__right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-left: auto;
+}
+
+
+/* ===========================
+   USER SECTION
+   =========================== */
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 0.25rem;
+}
+
+.user-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.user-role {
+    font-size: 0.75rem;
+    color: var(--gold-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+
+/* ===========================
+   PROFILE TRIGGER BUTTON
+   =========================== */
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--dark-tertiary);
+    border: 1.5px solid var(--gold-primary);
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--gold-primary);
+}
+
+.profile-trigger:hover {
+    background: rgba(212, 175, 55, 0.15);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.dropdown-arrow {
+    transition: transform 0.3s ease;
+    color: var(--gold-primary);
+}
+
+.dropdown-arrow.open {
+    transform: rotate(180deg);
+}
+
+
+/* ===========================
+   DROPDOWN MENU
+   =========================== */
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: var(--dark-secondary);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    min-width: 200px;
+    overflow: hidden;
+    z-index: 1000;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-primary);
+}
+
+.dropdown-item svg {
+    min-width: 16px;
+}
+
+.dropdown-item.danger:hover {
+    background: rgba(255, 107, 107, 0.15);
+    color: var(--danger);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 0.5rem 0;
+}
+
+
+/* ===========================
+   AUTH SECTION (Not Logged In)
+   =========================== */
+
+.auth-section {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.auth-button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.login-btn {
+    background: transparent;
+    color: var(--gold-primary);
+    border: 1.5px solid var(--gold-primary);
+}
+
+.login-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.signup-btn {
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+    color: var(--dark-bg);
+}
+
+.signup-btn:hover {
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+
+/* ===========================
+   MOBILE MENU TOGGLE
+   =========================== */
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 2.5px;
+    background: var(--gold-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+@media (max-width: 1024px) {
+    .admin-header {
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+    }
+    .admin-header__nav {
+        display: none;
+    }
+    .mobile-menu-toggle {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-header {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+    .admin-header__logo {
+        gap: 0.75rem;
+    }
+    .logo-text h1 {
+        font-size: 1.25rem;
+    }
+    .admin-header__right {
+        gap: 1rem;
+        margin-left: auto;
+    }
+    .user-info {
+        display: none;
+    }
+    .profile-trigger {
+        padding: 0.5rem;
+    }
+    .profile-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.7rem;
+    }
+    .auth-button {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+    .dropdown-menu {
+        right: 0;
+        left: auto;
+        min-width: 180px;
+    }
+    .dropdown-item {
+        padding: 0.85rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header {
+        padding: 0.75rem;
+    }
+    .logo-text h1 {
+        font-size: 1rem;
+    }
+    .logo-text p {
+        font-size: 0.6rem;
+    }
+    .logo-icon {
+        font-size: 1.3rem;
+    }
+    .profile-avatar {
+        width: 28px;
+        height: 28px;
+    }
+    .dropdown-menu {
+        min-width: 160px;
+        right: -50px;
+    }
+    .auth-button {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.75rem;
+    }
+}
+
+
+/* ===========================
+   DARK MODE SUPPORT
+   =========================== */
+
+@media (prefers-color-scheme: dark) {
+    .admin-header {
+        background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+    }
+}
+
+
+/* ===========================
+   ACCESSIBILITY
+   =========================== */
+
+.admin-header button:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 2px;
+}
+
+.admin-header a:focus-visible,
+.admin-header button:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 2px;
+}
